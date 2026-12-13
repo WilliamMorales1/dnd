@@ -141,6 +141,39 @@ func (d Dice) RollWith(rng *rand.Rand) Result {
 	return r
 }
 
+// Sum rolls d on rng (nil: global source) and returns only the total. Unlike
+// RollWith it doesn't allocate, for simulation hot loops.
+func (d Dice) Sum(rng *rand.Rand) int {
+	sum := d.Bonus
+	for range d.Count {
+		v := DieWith(rng, d.Sides)
+		if v <= d.Reroll {
+			v = DieWith(rng, d.Sides)
+		}
+		sum += max(v, d.Floor)
+	}
+	return sum
+}
+
+// Mean is the expected value of Sum.
+func (d Dice) Mean() float64 {
+	if d.Count == 0 {
+		return float64(d.Bonus)
+	}
+	var die float64
+	for v := 1; v <= d.Sides; v++ {
+		face := func(x int) float64 { return float64(max(x, d.Floor)) }
+		if v <= d.Reroll {
+			for r := 1; r <= d.Sides; r++ {
+				die += face(r) / float64(d.Sides*d.Sides)
+			}
+		} else {
+			die += face(v) / float64(d.Sides)
+		}
+	}
+	return float64(d.Count)*die + float64(d.Bonus)
+}
+
 // dieTerm matches NdM (N optional) as a whole word inside a larger expression.
 var dieTerm = regexp.MustCompile(`(?i)\b(\d*)d(\d+)\b`)
 

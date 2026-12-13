@@ -2,6 +2,7 @@ package dice
 
 import (
 	"errors"
+	"math"
 	"math/rand/v2"
 	"testing"
 )
@@ -103,5 +104,36 @@ func TestWithSeededSource(t *testing.T) {
 	a2, b2, c2 := roll()
 	if a1 != a2 || b1 != b2 || c1 != c2 {
 		t.Fatalf("same seed differs: %d %d %d vs %d %d %d", a1, b1, c1, a2, b2, c2)
+	}
+}
+
+func TestSumMean(t *testing.T) {
+	rng := rand.New(rand.NewPCG(1, 2))
+	cases := []struct {
+		d    Dice
+		mean float64
+	}{
+		{MustParse("2d6+3"), 10},
+		{MustParse("7"), 7},
+		{Dice{Count: 2, Sides: 6, Reroll: 2}, 2 * (3.5*2/6 + (3+4+5+6)/6.0)},
+		{Dice{Count: 1, Sides: 6, Floor: 3}, (3 + 3 + 3 + 4 + 5 + 6) / 6.0},
+	}
+	for _, c := range cases {
+		if got := c.d.Mean(); math.Abs(got-c.mean) > 1e-9 {
+			t.Errorf("%v Mean = %v, want %v", c.d, got, c.mean)
+		}
+		const n = 200000
+		sum := 0
+		for range n {
+			v := c.d.Sum(rng)
+			lo, hi := c.d.Count*max(1, c.d.Floor)+c.d.Bonus, c.d.Count*c.d.Sides+c.d.Bonus
+			if v < lo || v > hi {
+				t.Fatalf("%v Sum = %d out of [%d,%d]", c.d, v, lo, hi)
+			}
+			sum += v
+		}
+		if got := float64(sum) / n; math.Abs(got-c.mean) > 0.05 {
+			t.Errorf("%v sampled mean %v, want %v", c.d, got, c.mean)
+		}
 	}
 }
