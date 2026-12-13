@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"dnd/internal/character"
+	"github.com/WilliamMorales1/dnd/pkg/character"
 )
 
 func cmdGold(s *Session, args []string) error {

@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 // block is one heading, paragraph, list item, or table of a wiki page.

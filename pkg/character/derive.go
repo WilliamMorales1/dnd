@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"dnd/internal/dice"
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/dice"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 // Edition is the character's ruleset; absent means 2024 rules.

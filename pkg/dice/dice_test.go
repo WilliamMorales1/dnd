@@ -2,6 +2,7 @@ package dice
 
 import (
 	"errors"
+	"math/rand/v2"
 	"testing"
 )
 
@@ -90,5 +91,17 @@ func TestFloorReroll(t *testing.T) {
 		if n := r.Int(); n < 6 || n > 12 {
 			t.Fatalf("2d6 floor 3 total %d", n)
 		}
+	}
+}
+
+func TestWithSeededSource(t *testing.T) {
+	roll := func() (int, int, int) {
+		rng := rand.New(rand.NewPCG(1, 2))
+		return MustParse("4d6+1").RollWith(rng).Int(), D20With(rng, 3, Advantage).Total(), DieWith(rng, 12)
+	}
+	a1, b1, c1 := roll()
+	a2, b2, c2 := roll()
+	if a1 != a2 || b1 != b2 || c1 != c2 {
+		t.Fatalf("same seed differs: %d %d %d vs %d %d %d", a1, b1, c1, a2, b2, c2)
 	}
 }

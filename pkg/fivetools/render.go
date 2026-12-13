@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"dnd/internal/wrap"
+	"github.com/WilliamMorales1/dnd/internal/wrap"
 )
 
 // Render writes e as wrapped terminal text. bold enables ANSI emphasis.

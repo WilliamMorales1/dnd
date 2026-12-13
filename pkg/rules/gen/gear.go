@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 var weaponProps = map[string]string{

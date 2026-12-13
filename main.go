@@ -9,8 +9,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"dnd/internal/character"
-	"dnd/internal/lineedit"
+	"github.com/WilliamMorales1/dnd/internal/lineedit"
+	"github.com/WilliamMorales1/dnd/pkg/character"
 )
 
 var stdout io.Writer = os.Stdout

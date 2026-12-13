@@ -1,4 +1,4 @@
-module dnd
+module github.com/WilliamMorales1/dnd
 
 go 1.27.1
 

@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 func itoa(n int) string { return strconv.Itoa(n) }

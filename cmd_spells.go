@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"dnd/internal/character"
-	"dnd/internal/fivetools"
+	"github.com/WilliamMorales1/dnd/pkg/character"
+	"github.com/WilliamMorales1/dnd/pkg/fivetools"
 )
 
 // casting returns the current character's spellcasting for a command needing args.

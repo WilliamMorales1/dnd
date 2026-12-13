@@ -104,11 +104,23 @@ func (d *Dice) UnmarshalText(b []byte) (err error) {
 	return err
 }
 
-func Die(sides int) int { return rand.IntN(sides) + 1 }
+func Die(sides int) int { return DieWith(nil, sides) }
+
+// DieWith rolls on rng; nil means the global source. Simulations pass their
+// own source so results don't depend on goroutine scheduling.
+func DieWith(rng *rand.Rand, sides int) int {
+	if rng == nil {
+		return rand.IntN(sides) + 1
+	}
+	return rng.IntN(sides) + 1
+}
 
 // Roll evaluates d through Eval. d is valid by construction (Parse), so errors panic.
-func (d Dice) Roll() Result {
-	r, err := Eval(d.String())
+func (d Dice) Roll() Result { return d.RollWith(nil) }
+
+// RollWith is Roll on rng (nil: global source).
+func (d Dice) RollWith(rng *rand.Rand) Result {
+	r, err := EvalWith(rng, d.String())
 	if err != nil {
 		panic(err)
 	}
@@ -119,7 +131,7 @@ func (d Dice) Roll() Result {
 	sum := 0
 	for i, v := range t.Rolls {
 		if v <= d.Reroll {
-			v = Die(d.Sides)
+			v = DieWith(rng, d.Sides)
 		}
 		t.Rolls[i] = max(v, d.Floor)
 		sum += t.Rolls[i]
@@ -150,7 +162,10 @@ type Result struct {
 // rest as a Go constant expression via go/types: + - * / % << >> & | ^,
 // parens, comparisons, float math, e.g. "2d6+3", "(d20+5)/2", "4d6 >= 15".
 // Division of two integers truncates, like D&D rounding down.
-func Eval(expr string) (Result, error) {
+func Eval(expr string) (Result, error) { return EvalWith(nil, expr) }
+
+// EvalWith is Eval on rng (nil: global source).
+func EvalWith(rng *rand.Rand, expr string) (Result, error) {
 	r := Result{Expr: strings.TrimSpace(expr)}
 	bad := func(why string) (Result, error) {
 		return Result{}, fmt.Errorf("%w: %q: %s", ErrBadExpr, r.Expr, why)
@@ -179,7 +194,7 @@ func Eval(expr string) (Result, error) {
 		sum := 0
 		t.Rolls = make([]int, t.Count)
 		for i := range t.Rolls {
-			t.Rolls[i] = Die(t.Sides)
+			t.Rolls[i] = DieWith(rng, t.Sides)
 			sum += t.Rolls[i]
 		}
 		r.Terms = append(r.Terms, t)
@@ -260,15 +275,18 @@ type Check struct {
 	Modifier int
 }
 
-func D20(modifier int, mode Mode) Check {
-	c := Check{Mode: mode, A: Die(20), Modifier: modifier}
+func D20(modifier int, mode Mode) Check { return D20With(nil, modifier, mode) }
+
+// D20With is D20 on rng (nil: global source).
+func D20With(rng *rand.Rand, modifier int, mode Mode) Check {
+	c := Check{Mode: mode, A: DieWith(rng, 20), Modifier: modifier}
 	c.Natural = c.A
 	switch mode {
 	case Advantage:
-		c.B = Die(20)
+		c.B = DieWith(rng, 20)
 		c.Natural = max(c.A, c.B)
 	case Disadvantage:
-		c.B = Die(20)
+		c.B = DieWith(rng, 20)
 		c.Natural = min(c.A, c.B)
 	}
 	return c

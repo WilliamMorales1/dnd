@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"dnd/internal/fivetools"
+	"github.com/WilliamMorales1/dnd/pkg/fivetools"
 )
 
 type Spell struct {

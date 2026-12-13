@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"dnd/internal/dice"
+	"github.com/WilliamMorales1/dnd/pkg/dice"
 )
 
 type Reset int

@@ -1,4 +1,4 @@
-// Command gen builds internal/rules/data.json from cached 5etools and wikidot data.
+// Command gen builds pkg/rules/data.json from cached 5etools and wikidot data.
 package main
 
 import (

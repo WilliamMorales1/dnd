@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"dnd/internal/fivetools"
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/fivetools"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 // byLevel expands level/value pairs into a 20-level table.

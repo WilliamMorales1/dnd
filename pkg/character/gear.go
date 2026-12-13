@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"slices"
 
-	"dnd/internal/dice"
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/dice"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 // Kit hands the gear rules what they read from the character.

@@ -73,8 +73,8 @@ names print a warning and use only the sheet. Derived values are never written
 back: the app saves your file as written plus play state, and a spent derived
 resource as `{"name", "left"}`.
 
-`go generate ./internal/rules` rebuilds `internal/rules/data.json` from the
-5etools and wikidot caches; `go run ./internal/rules/gen -fetch -o internal/rules/data.json`
+`go generate ./pkg/rules` rebuilds `pkg/rules/data.json` from the
+5etools and wikidot caches; `go run ./pkg/rules/gen -fetch -o pkg/rules/data.json`
 first downloads missing wiki pages (~4500, about an hour at the default delay).
 
 ## 5etools data

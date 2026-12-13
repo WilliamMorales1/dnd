@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	"dnd/internal/fivetools"
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/fivetools"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 const maxCandidates = 15

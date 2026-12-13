@@ -12,7 +12,7 @@ import (
 	"slices"
 	"strings"
 
-	"dnd/internal/rules"
+	"github.com/WilliamMorales1/dnd/pkg/rules"
 )
 
 // sheetFile is one characters/<slug>.json: the sheet and its play state.

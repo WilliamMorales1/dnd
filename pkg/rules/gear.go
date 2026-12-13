@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync"
 
-	"dnd/internal/dice"
+	"github.com/WilliamMorales1/dnd/pkg/dice"
 )
 
 // ArmorKind is an armor category.

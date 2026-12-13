@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"dnd/internal/character"
-	"dnd/internal/dice"
+	"github.com/WilliamMorales1/dnd/pkg/character"
+	"github.com/WilliamMorales1/dnd/pkg/dice"
 )
 
 func cmdRoll(_ *Session, args []string) error {

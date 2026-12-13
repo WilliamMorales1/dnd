@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"dnd/internal/character"
-	"dnd/internal/dice"
-	"dnd/internal/wrap"
+	"github.com/WilliamMorales1/dnd/internal/wrap"
+	"github.com/WilliamMorales1/dnd/pkg/character"
+	"github.com/WilliamMorales1/dnd/pkg/dice"
 )
 
 var commands []*command
