@@ -6,6 +6,7 @@ import (
 	"encoding/json/v2"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -75,7 +76,11 @@ func LoadRoster(dir string) ([]*Character, *Character, error) {
 	return chars, current, nil
 }
 
-func Load(path string) (*Character, error) {
+// Load reads a sheet, printing rules-data warnings to stderr.
+func Load(path string) (*Character, error) { return LoadWarn(path, os.Stderr) }
+
+// LoadWarn is Load with rules-data warnings written to warn.
+func LoadWarn(path string, warn io.Writer) (*Character, error) {
 	fi, err := os.Stat(path)
 	if err != nil {
 		return nil, err
@@ -100,7 +105,7 @@ func Load(path string) (*Character, error) {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	c.base = base
-	if err := c.derive(os.Stderr); err != nil {
+	if err := c.derive(warn); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	if c.HP < 0 {
