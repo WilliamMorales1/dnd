@@ -196,7 +196,7 @@ func (t *tools) buildClasses() []*rules.Class {
 				}
 			}
 			p := strings.Split(s, "|")
-			if len(p) < 4 || skipFeature.MatchString(p[0]) {
+			if len(p) < 4 || skipFeature.MatchString(p[0]) || len(p) > 4 && skipSources[p[4]] {
 				continue
 			}
 			src := p[2]

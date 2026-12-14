@@ -665,10 +665,6 @@
      "level": 3
     },
     {
-     "name": "Totems",
-     "level": 3
-    },
-    {
      "name": "Extra Attack",
      "level": 5
     },
@@ -735,18 +731,6 @@
       6,
       6
      ],
-     "reset": "long"
-    },
-    {
-     "name": "Totems",
-     "level": 3,
-     "uses": "1",
-     "reset": "long"
-    },
-    {
-     "name": "Primal Knowledge Totem",
-     "level": 3,
-     "uses": "1",
      "reset": "long"
     },
     {
@@ -4404,10 +4388,6 @@
      "level": 6
     },
     {
-     "name": "Pet Specialization",
-     "level": 6
-    },
-    {
      "name": "Expertise",
      "level": 9
     },
@@ -4462,30 +4442,6 @@
       6,
       6
      ],
-     "reset": "long"
-    },
-    {
-     "name": "Pet Specialization",
-     "level": 6,
-     "uses": "1",
-     "reset": "long"
-    },
-    {
-     "name": "Cunning",
-     "level": 6,
-     "uses": "1",
-     "reset": "long"
-    },
-    {
-     "name": "Ferocity",
-     "level": 6,
-     "uses": "1",
-     "reset": "long"
-    },
-    {
-     "name": "Tenacity",
-     "level": 6,
-     "uses": "1",
      "reset": "long"
     },
     {
